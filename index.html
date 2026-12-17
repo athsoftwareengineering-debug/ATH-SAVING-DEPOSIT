@@ -1,0 +1,1761 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#087bd3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>ATH SAVING DEPOSIT</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+ <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ice1: #e8f4fd;
+    --ice2: #f0f9ff;
+    --ice3: #d6e9f8;
+    --ice4: #b8d9f0;
+    --blue: #5b9bd5;
+    --blue2: #7ab8e8;
+    --blue-dark: #3a7bbf;
+    --white: #ffffff;
+    --text: #2c3e50;
+    --muted: #7a8fa6;
+    --green: #2ecc71;
+    --green-bg: rgba(46,204,113,.14);
+    --red: #e74c3c;
+    --red-bg: rgba(231,76,60,.14);
+    --line: rgba(184,217,240,.6);
+    --shadow: 0 8px 32px rgba(91,155,213,.15);
+    --shadow-sm: 0 4px 16px rgba(91,155,213,.1);
+    --nav-h: clamp(60px, 16vw, 70px);
+
+    --fs-xs: clamp(10px, 2.8vw, 12px);
+    --fs-sm: clamp(11px, 3.2vw, 13px);
+    --fs-base: clamp(13px, 3.8vw, 15px);
+    --fs-md: clamp(14px, 4vw, 16px);
+    --fs-lg: clamp(15px, 4.4vw, 17px);
+    --fs-xl: clamp(17px, 5vw, 20px);
+    --fs-2xl: clamp(22px, 7vw, 30px);
+    --fs-hero: clamp(24px, 9vw, 42px);
+
+    --sp-xs: clamp(4px, 1.2vw, 6px);
+    --sp-sm: clamp(6px, 2vw, 10px);
+    --sp-md: clamp(10px, 3vw, 14px);
+    --sp-lg: clamp(12px, 3.5vw, 18px);
+    --sp-xl: clamp(16px, 4.5vw, 22px);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at top left, #ffffff 0%, transparent 50%),
+      radial-gradient(ellipse at top right, #e0f2ff 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, #cfe4f5 0%, transparent 60%),
+      linear-gradient(180deg, #f5fbff 0%, #e8f4fd 50%, #dceaf6 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Noto Sans Myanmar", Padauk, sans-serif;
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    min-width: 280px;
+    min-height: 100vh;
+    overscroll-behavior-y: contain;
+    padding:
+      var(--sp-md)
+      max(var(--sp-md), env(safe-area-inset-right))
+      calc(var(--nav-h) + var(--sp-xl) * 4)
+      max(var(--sp-md), env(safe-area-inset-left));
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  body.lock { overflow: hidden; }
+  button, input, textarea, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+
+  /* HEADER */
+  .top {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    margin: var(--sp-xs) 0 var(--sp-md);
+  }
+  .avatar {
+    width: clamp(44px, 13vw, 56px);
+    height: clamp(44px, 13vw, 56px);
+    border-radius: 14px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+    box-shadow: 0 4px 14px rgba(0,92,190,.22);
+    border: 1.5px solid rgba(255,255,255,.95);
+  }
+  .greeting-wrap { flex: 1; min-width: 0; }
+  .greeting {
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .subgreet {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: .3px;
+  }
+
+  .page { display: none; }
+  .page.on { display: block; }
+
+  /* HERO */
+  .balance-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,
+      rgba(255,255,255,.85) 0%,
+      rgba(232,244,253,.75) 50%,
+      rgba(214,233,248,.65) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255,255,255,.95);
+    border-radius: clamp(16px, 5vw, 24px);
+    padding: var(--sp-xl) var(--sp-md) var(--sp-lg);
+    margin-bottom: var(--sp-md);
+    box-shadow:
+      0 12px 40px rgba(91,155,213,.18),
+      0 2px 8px rgba(91,155,213,.08),
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -1px 0 rgba(184,217,240,.3);
+  }
+  .balance-card::before {
+    content: "";
+    position: absolute;
+    width: clamp(140px, 45vw, 220px);
+    height: clamp(140px, 45vw, 220px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.7), transparent 70%);
+    right: -18%; top: -30%;
+    pointer-events: none;
+  }
+  .balance-card::after {
+    content: "";
+    position: absolute;
+    width: clamp(100px, 33vw, 160px);
+    height: clamp(100px, 33vw, 160px);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,217,240,.4), transparent 70%);
+    left: -13%; bottom: -40%;
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-xs);
+    position: relative;
+    font-weight: 600;
+  }
+  .eye-btn {
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(184,217,240,.5);
+    color: var(--blue-dark);
+    width: clamp(24px, 7vw, 28px);
+    height: clamp(24px, 7vw, 28px);
+    border-radius: 8px;
+    font-size: var(--fs-sm);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(91,155,213,.15);
+    flex-shrink: 0;
+  }
+  .balance {
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    letter-spacing: .3px;
+    margin: var(--sp-sm) 0 var(--sp-xs);
+    overflow-wrap: anywhere;
+    position: relative;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+    background: linear-gradient(180deg, #3a7bbf 0%, #7ab8e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .balance.hidden-val { letter-spacing: 6px; }
+  .currency {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    position: relative;
+  }
+
+  /* QUICK GRID */
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-sm);
+    margin-bottom: var(--sp-lg);
+  }
+  .quick-card {
+    background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(240,249,255,.7));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: clamp(12px, 4vw, 18px);
+    padding: var(--sp-md) var(--sp-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    box-shadow:
+      0 6px 20px rgba(91,155,213,.12),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    min-width: 0;
+  }
+  .quick-ico {
+    width: clamp(34px, 9vw, 42px);
+    height: clamp(34px, 9vw, 42px);
+    border-radius: clamp(9px, 3vw, 13px);
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-md);
+    font-weight: 800;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.8);
+  }
+  .quick-ico.in { background: linear-gradient(135deg, #e8fff2, #d0f5e0); color: var(--green); box-shadow: 0 4px 12px rgba(46,204,113,.15); }
+  .quick-ico.out { background: linear-gradient(135deg, #ffe8e6, #ffd5d2); color: var(--red); box-shadow: 0 4px 12px rgba(231,76,60,.15); }
+  .quick-info { min-width: 0; flex: 1; }
+  .quick-label {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .quick-val {
+    font-size: var(--fs-md);
+    font-weight: 800;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  .quick-val.in { color: var(--green); }
+  .quick-val.out { color: var(--red); }
+
+  /* SECTION HEAD */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--sp-lg) 2px var(--sp-sm);
+    gap: var(--sp-sm);
+  }
+  .section-head h2 {
+    font-size: var(--fs-md);
+    margin: 0;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-xs);
+  }
+  .section-head h2::before {
+    content: "";
+    width: 4px;
+    height: clamp(14px, 4vw, 18px);
+    border-radius: 4px;
+    background: linear-gradient(180deg, var(--blue2), var(--blue-dark));
+    flex-shrink: 0;
+  }
+  .section-head span {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* HISTORY */
+  .history { display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .empty {
+    padding: var(--sp-xl) var(--sp-md);
+    text-align: center;
+    border: 1.5px dashed var(--ice4);
+    border-radius: clamp(12px, 4vw, 18px);
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    line-height: 1.8;
+    background: rgba(255,255,255,.5);
+    backdrop-filter: blur(6px);
+  }
+  .group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: var(--sp-md) 2px var(--sp-xs);
+    color: var(--text);
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    gap: var(--sp-sm);
+  }
+  .group-head:first-child { margin-top: 0; }
+  .group-head b.positive { color: var(--green); }
+  .group-head b.negative { color: var(--red); }
+
+  .tx {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(240,249,255,.75));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: clamp(12px, 4vw, 18px);
+    padding: var(--sp-md) var(--sp-sm);
+    box-shadow:
+      0 4px 14px rgba(91,155,213,.1),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    position: relative;
+    overflow: hidden;
+  }
+  .tx::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .tx.in::before { background: var(--green); }
+  .tx.out::before { background: var(--red); }
+  .tx-mark {
+    width: clamp(34px, 9vw, 42px);
+    height: clamp(34px, 9vw, 42px);
+    border-radius: clamp(9px, 3vw, 13px);
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,.8);
+  }
+  .tx-mark.in { background: linear-gradient(135deg, #e8fff2, #d0f5e0); color: var(--green); }
+  .tx-mark.out { background: linear-gradient(135deg, #ffe8e6, #ffd5d2); color: var(--red); }
+  .tx-info { flex: 1; min-width: 0; }
+  .tx-title { font-size: var(--fs-base); font-weight: 700; }
+  .tx-note {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tx-date { font-size: var(--fs-xs); color: var(--muted); margin-top: 3px; }
+  .tx-right { text-align: right; flex-shrink: 0; }
+  .tx-amount {
+    font-weight: 800;
+    font-size: var(--fs-base);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .tx-amount.in { color: var(--green); }
+  .tx-amount.out { color: var(--red); }
+  .recent-done {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--blue2);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--blue-dark);
+    font-size: 17px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .recent-done:active { transform: scale(.94); background: var(--ice2); }
+
+  .tx-actions { display: flex; gap: var(--sp-xs); justify-content: flex-end; margin-top: var(--sp-xs); }
+  .mini-btn {
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(184,217,240,.6);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    padding: clamp(3px, 1vw, 5px) clamp(6px, 1.8vw, 9px);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mini-btn.danger { color: var(--red); border-color: rgba(231,76,60,.3); }
+
+  /* VIEW TABS */
+  .view-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-xs);
+    margin-bottom: var(--sp-md);
+  }
+  .view-tabs button {
+    background: rgba(255,255,255,.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    color: var(--muted);
+    border-radius: clamp(9px, 3vw, 12px);
+    padding: clamp(7px, 2vw, 10px) 4px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    min-height: clamp(36px, 10vw, 44px);
+    box-shadow: 0 2px 8px rgba(91,155,213,.08);
+  }
+  .view-tabs button.on {
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    border-color: rgba(255,255,255,.6);
+    box-shadow: 0 4px 14px rgba(91,155,213,.3);
+  }
+
+  /* SEARCH */
+  .search-row {
+    display: flex;
+    gap: var(--sp-xs);
+    margin-bottom: var(--sp-md);
+  }
+  .search-row input,
+  .search-row select {
+    flex: 1;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: clamp(9px, 3vw, 12px);
+    padding: clamp(9px, 2.5vw, 12px);
+    min-height: clamp(40px, 11vw, 46px);
+    outline: none;
+    font-size: var(--fs-md);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(91,155,213,.08);
+    min-width: 0;
+  }
+  .search-row input:focus,
+  .search-row select:focus {
+    border-color: var(--blue2);
+    box-shadow: 0 0 0 3px rgba(122,184,232,.2);
+  }
+
+  /* GOALS */
+  .goal-card {
+    background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(240,249,255,.75));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: clamp(12px, 4vw, 18px);
+    padding: var(--sp-md);
+    box-shadow:
+      0 4px 14px rgba(91,155,213,.1),
+      inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .goal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-sm);
+    margin-bottom: var(--sp-sm);
+  }
+  .goal-head b {
+    font-size: var(--fs-base);
+    font-weight: 800;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .goal-meta {
+    display: flex;
+    gap: var(--sp-xs);
+    align-items: baseline;
+    font-size: var(--fs-sm);
+    margin-bottom: var(--sp-sm);
+    flex-wrap: wrap;
+  }
+  .goal-meta .saved { color: var(--blue-dark); font-weight: 800; }
+  .goal-meta .target { color: var(--muted); }
+  .goal-meta .pct { color: var(--muted); margin-left: auto; font-weight: 700; }
+  .progress {
+    height: clamp(7px, 2vw, 10px);
+    background: rgba(184,217,240,.4);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 4px;
+    border: 1px solid rgba(255,255,255,.6);
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue2), var(--blue-dark));
+    border-radius: 99px;
+    transition: width .4s ease;
+    box-shadow: 0 0 8px rgba(122,184,232,.5);
+  }
+
+  /* FAB */
+  .fab-wrap {
+    position: fixed;
+    right: max(var(--sp-md), calc((100vw - 480px) / 2 + var(--sp-md)));
+    bottom: calc(var(--nav-h) + var(--sp-md) + env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: var(--sp-sm);
+  }
+  .fab {
+    width: clamp(50px, 14vw, 60px);
+    height: clamp(50px, 14vw, 60px);
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    font-size: clamp(26px, 8vw, 34px);
+    line-height: 1;
+    box-shadow:
+      0 8px 24px rgba(91,155,213,.4),
+      0 2px 8px rgba(91,155,213,.25),
+      inset 0 1px 0 rgba(255,255,255,.4);
+    transition: transform .18s;
+    display: grid;
+    place-items: center;
+  }
+  .fab.open { transform: rotate(45deg); }
+  .fab-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-sm);
+    align-items: flex-end;
+    opacity: 0;
+    transform: translateY(10px) scale(.95);
+    pointer-events: none;
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .fab-options.show { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+  .fab-option {
+    border: 1.5px solid rgba(255,255,255,.9);
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,249,255,.85));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    border-radius: 14px;
+    padding: var(--sp-md) var(--sp-md);
+    box-shadow: 0 6px 20px rgba(91,155,213,.2);
+    font-size: var(--fs-base);
+    font-weight: 800;
+    min-width: clamp(140px, 42vw, 170px);
+    text-align: left;
+  }
+  .fab-option.deposit { color: var(--green); }
+  .fab-option.withdraw { color: var(--red); }
+
+  /* OVERLAY */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(184,217,240,.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--sp-md);
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    width: min(100%, 500px);
+    background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(240,249,255,.95));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid rgba(255,255,255,.95);
+    border-radius: clamp(16px, 5vw, 24px);
+    padding: var(--sp-xl);
+    box-shadow:
+      0 20px 60px rgba(91,155,213,.3),
+      0 4px 16px rgba(91,155,213,.15),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    max-height: 90dvh;
+    overflow: auto;
+    margin: auto;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--sp-lg);
+    gap: var(--sp-sm);
+  }
+  .modal-title {
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .close {
+    background: rgba(184,217,240,.3);
+    border: 1px solid rgba(184,217,240,.5);
+    color: var(--text);
+    border-radius: 10px;
+    width: clamp(30px, 9vw, 36px);
+    height: clamp(30px, 9vw, 36px);
+    font-size: var(--fs-lg);
+    flex-shrink: 0;
+  }
+  label {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    margin: var(--sp-md) 0 var(--sp-xs);
+    font-weight: 700;
+  }
+  input, textarea, select {
+    width: 100%;
+    background: rgba(255,255,255,.9);
+    border: 1.5px solid var(--ice4);
+    border-radius: clamp(9px, 3vw, 12px);
+    padding: clamp(10px, 3vw, 13px);
+    color: var(--text);
+    outline: none;
+    font-size: var(--fs-md);
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--blue2);
+    box-shadow: 0 0 0 3px rgba(122,184,232,.2);
+  }
+  input[type=number] { font-size: var(--fs-xl); font-weight: 800; }
+  textarea { resize: vertical; min-height: clamp(60px, 18vw, 80px); font-family: inherit; }
+  .form-actions { display: flex; gap: var(--sp-sm); margin-top: var(--sp-lg); }
+  .primary, .secondary {
+    flex: 1;
+    border: 0;
+    border-radius: clamp(9px, 3vw, 12px);
+    padding: clamp(11px, 3.2vw, 14px);
+    font-weight: 800;
+    min-height: clamp(42px, 12vw, 50px);
+    font-size: var(--fs-base);
+  }
+  .primary {
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(91,155,213,.3);
+  }
+  .secondary {
+    background: rgba(184,217,240,.35);
+    color: var(--blue-dark);
+    border: 1px solid rgba(184,217,240,.6);
+  }
+  .primary.withdraw-btn { background: linear-gradient(135deg, #f56565, #c53030); }
+  .primary.danger { background: linear-gradient(135deg, #f56565, #c53030); }
+  .notice {
+    font-size: var(--fs-xs);
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: var(--sp-sm);
+  }
+
+  /* BOTTOM NAV */
+  .nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1.5px solid rgba(255,255,255,.95);
+    padding-bottom: max(var(--sp-xs), env(safe-area-inset-bottom));
+    z-index: 90;
+    max-width: 480px;
+    margin: 0 auto;
+    box-shadow: 0 -4px 24px rgba(91,155,213,.12);
+  }
+  .nav button {
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: var(--sp-sm) 2px var(--sp-xs);
+    min-height: var(--nav-h);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    position: relative;
+    min-width: 0;
+  }
+  .nav button em { font-style: normal; font-size: clamp(16px, 4.8vw, 21px); line-height: 1; }
+  .nav button.on { color: var(--blue-dark); }
+  .nav button.on::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 32px; height: 3px;
+    background: linear-gradient(90deg, var(--blue2), var(--blue-dark));
+    border-radius: 0 0 3px 3px;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--nav-h) + var(--sp-xl) * 4);
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, rgba(91,155,213,.95), rgba(58,123,191,.95));
+    color: #fff;
+    padding: var(--sp-sm) var(--sp-md);
+    border-radius: 12px;
+    z-index: 200;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    display: none;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(91,155,213,.35);
+    backdrop-filter: blur(8px);
+  }
+  .toast.show { display: block; }
+
+  /* INSTALL BANNER */
+  .install {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--nav-h) + var(--sp-xl) * 4);
+    transform: translateX(-50%) translateY(140%);
+    width: calc(100% - var(--sp-md) * 2);
+    max-width: 440px;
+    background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,249,255,.9));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255,255,255,.95);
+    border-radius: 14px;
+    padding: var(--sp-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    z-index: 95;
+    transition: transform .3s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 8px 32px rgba(91,155,213,.25);
+  }
+  .install[hidden] { display: none !important; }
+  .install.on { transform: translateX(-50%) translateY(0); }
+  .install i {
+    width: clamp(32px, 9vw, 38px);
+    height: clamp(32px, 9vw, 38px);
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    font-style: normal;
+    font-weight: 800;
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-xs);
+    flex-shrink: 0;
+  }
+  .install .install-app-icon {
+    width: clamp(38px, 10vw, 46px);
+    height: clamp(38px, 10vw, 46px);
+    border-radius: 11px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,92,190,.18);
+  }
+  .install div { flex: 1; min-width: 0; font-size: var(--fs-xs); }
+  .install div b { display: block; font-size: var(--fs-sm); color: var(--text); }
+  .install div span { color: var(--muted); font-size: var(--fs-xs); }
+  .install button {
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: clamp(6px, 1.8vw, 8px) clamp(9px, 2.8vw, 12px);
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    min-height: 32px;
+    white-space: nowrap;
+  }
+  .install button.x {
+    background: transparent;
+    color: var(--muted);
+    padding: 0;
+    min-height: 32px;
+    width: clamp(30px, 9vw, 36px);
+    height: clamp(30px, 9vw, 36px);
+    border-radius: 8px;
+    font-size: var(--fs-md);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    z-index: 2;
+    position: relative;
+    border: 0;
+  }
+  .install button.x:active { background: rgba(91,155,213,.15); }
+
+  /* PIN LOCK */
+  .lock {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at top, #ffffff 0%, transparent 50%),
+      linear-gradient(180deg, #e8f4fd 0%, #d6e9f8 60%, #b8d9f0 100%);
+    z-index: 300;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-lg);
+    text-align: center;
+  }
+  .lock.on { display: flex; }
+  .lock-logo {
+    width: clamp(88px, 25vw, 112px);
+    height: clamp(88px, 25vw, 112px);
+    border: 0;
+    border-radius: 22px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: var(--sp-md);
+    box-shadow: 0 8px 28px rgba(0,92,190,.22);
+  }
+  .lock h1 {
+    font-size: var(--fs-md);
+    letter-spacing: 1.5px;
+    margin: 0 0 var(--sp-xs);
+    color: var(--text);
+  }
+  .lock p {
+    font-size: var(--fs-sm);
+    color: var(--muted);
+    margin: 0 0 var(--sp-lg);
+  }
+  .dots { display: flex; gap: var(--sp-sm); margin-bottom: var(--sp-md); }
+  .dots span {
+    width: clamp(10px, 3.2vw, 14px);
+    height: clamp(10px, 3.2vw, 14px);
+    border-radius: 50%;
+    border: 2px solid var(--ice4);
+    transition: background .15s, border-color .15s;
+  }
+  .dots span.f { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .lock-err {
+    color: var(--red);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    height: 16px;
+    margin-bottom: var(--sp-sm);
+  }
+  .pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(6px, 2vw, 10px);
+    width: 100%;
+    max-width: clamp(220px, 68vw, 280px);
+  }
+  .pad button {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(240,249,255,.7));
+    border: 1.5px solid rgba(255,255,255,.95);
+    color: var(--text);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    padding: 0;
+    min-height: 0;
+    box-shadow: 0 4px 12px rgba(91,155,213,.15);
+  }
+  .pad button:active {
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    transform: scale(.95);
+  }
+  .pad button.blank { background: transparent; border: 0; box-shadow: none; pointer-events: none; }
+  .pad button.back { background: transparent; border: 0; box-shadow: none; }
+
+  /* ACCORDION */
+  .acc {
+    background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(240,249,255,.75));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255,255,255,.9);
+    border-radius: clamp(12px, 4vw, 18px);
+    margin-bottom: var(--sp-sm);
+    overflow: hidden;
+    box-shadow:
+      0 4px 14px rgba(91,155,213,.1),
+      inset 0 1px 0 rgba(255,255,255,.95);
+  }
+  .acc-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+    padding: var(--sp-md);
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: var(--fs-base);
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    min-height: clamp(48px, 14vw, 58px);
+  }
+  .acc-head:active { background: rgba(184,217,240,.15); }
+  .acc-head .ico {
+    font-size: var(--fs-lg);
+    flex-shrink: 0;
+    width: clamp(28px, 8.5vw, 34px);
+    height: clamp(28px, 8.5vw, 34px);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(255,255,255,.9), rgba(214,233,248,.7));
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(91,155,213,.12);
+  }
+  .acc-head .lbl { flex: 1; min-width: 0; }
+  .acc-head .arrow {
+    font-size: var(--fs-xs);
+    color: var(--blue-dark);
+    width: clamp(26px, 8vw, 30px);
+    height: clamp(26px, 8vw, 30px);
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(184,217,240,.5);
+    border-radius: 8px;
+    transition: transform .25s ease, background .25s ease, color .25s ease;
+    flex-shrink: 0;
+  }
+  .acc.on .acc-head .arrow {
+    transform: rotate(180deg);
+    background: linear-gradient(135deg, var(--blue2), var(--blue-dark));
+    color: #fff;
+    border-color: transparent;
+  }
+  .acc-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .acc.on .acc-body { max-height: 2000px; }
+  .acc-inner { padding: 0 var(--sp-md) var(--sp-lg); }
+
+  /* SMALL SCREENS */
+  @media (max-width: 320px) {
+    body { padding-left: 8px; padding-right: 8px; }
+    .quick-card { padding: 10px 8px; gap: 6px; }
+    .quick-ico { width: 30px; height: 30px; font-size: 13px; }
+    .tx { padding: 9px 8px; gap: 7px; }
+    .tx-mark { width: 30px; height: 30px; }
+    .tx-actions { gap: 3px; }
+    .mini-btn { padding: 3px 5px; font-size: 10px; }
+    .form-actions { gap: 6px; }
+    .fab-option { min-width: 120px; padding: 10px 12px; }
+  }
+  @media (min-width: 481px) {
+    body { padding-left: 18px; padding-right: 18px; }
+  }
+  @media (min-width: 900px) {
+    body { max-width: 1080px; padding: 24px 18px 140px; }
+    .nav { max-width: 1080px; border-radius: 14px 14px 0 0; }
+    .nav button { font-size: 11px; }
+    .overlay { align-items: center; }
+    .fab-wrap { right: calc((100vw - 1080px) / 2 + 16px); }
+    .modal { max-width: 560px; }
+    .quick-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <img class="lock-logo" src="icon-192.png" alt="ATH SAVING DEPOSIT">
+  <h1>ATH SAVING DEPOSIT</h1>
+  <p>PIN ထည့်ပါ</p>
+  <div class="dots" id="dots"></div>
+  <div class="lock-err" id="lockErr"></div>
+  <div class="pad" id="pad">
+    <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+    <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+    <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+    <button class="blank"></button><button data-k="0">0</button><button class="back" data-k="x">⌫</button>
+  </div>
+</div>
+
+<header class="top">
+  <img class="avatar" src="icon-192.png" alt="ATH">
+  <div class="greeting-wrap">
+    <div class="greeting" id="greeting">မင်္ဂလာ မနက်ခင်းပါ</div>
+    <div class="subgreet" id="subgreet">ATH SAVING DEPOSIT</div>
+  </div>
+</header>
+
+<section class="page on" id="p-home">
+  <div class="balance-card">
+    <div class="eyebrow">
+      လက်ရှိစုငွေလက်ကျန် (Ks)
+      <button class="eye-btn" id="toggleEye" aria-label="ဖျောက်/ပြ">👁</button>
+    </div>
+    <div class="balance" id="balance">0</div>
+    <div class="currency">မြန်မာကျပ် (Ks)</div>
+  </div>
+
+  <div class="quick-grid">
+    <div class="quick-card">
+      <div class="quick-ico in">＋</div>
+      <div class="quick-info">
+        <div class="quick-label">စုငွေထည့်ထားမှု</div>
+        <div class="quick-val in" id="totalIn">0 Ks</div>
+      </div>
+    </div>
+    <div class="quick-card">
+      <div class="quick-ico out">－</div>
+      <div class="quick-info">
+        <div class="quick-label">ငွေထုတ်ထားမှု</div>
+        <div class="quick-val out" id="totalOut">0 Ks</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>နောက်ဆုံး မှတ်တမ်း</h2>
+    <span id="txCount">0 ခု</span>
+  </div>
+  <section class="history" id="recentList"></section>
+</section>
+
+<section class="page" id="p-records">
+  <div class="section-head" style="margin-top: 0;"><h2>မှတ်တမ်း</h2></div>
+  <div class="view-tabs" id="mainViewTabs">
+    <button class="on" data-view="daily">နေ့စဉ်</button>
+    <button data-view="monthly">လစဉ်</button>
+    <button data-view="yearly">နှစ်စဉ်</button>
+  </div>
+  <div class="search-row">
+    <input id="searchInput" type="text" placeholder="မှတ်ချက် ရှာဖွေ...">
+    <select id="filterType">
+      <option value="">အားလုံး</option>
+      <option value="in">စုငွေ</option>
+      <option value="out">ငွေထုတ်</option>
+    </select>
+  </div>
+  <div id="recordsList"></div>
+</section>
+
+<section class="page" id="p-goals">
+  <div class="section-head" style="margin-top: 0;"><h2>ရည်မှန်းချက်အသစ်</h2></div>
+  <div class="goal-card" style="margin-bottom: 16px;">
+    <form id="goalForm">
+      <label for="goalName">အမည်</label>
+      <input id="goalName" type="text" required maxlength="40">
+      <label for="goalTarget">ပမာဏ (Ks)</label>
+      <input id="goalTarget" type="number" inputmode="numeric" min="1" required>
+      <label for="goalSaved">စုပြီး (Ks)</label>
+      <input id="goalSaved" type="number" inputmode="numeric" min="0" value="0">
+      <div class="form-actions"><button type="submit" class="primary">သိမ်းမည်</button></div>
+    </form>
+  </div>
+  <div class="section-head"><h2>ရည်မှန်းချက်များ</h2></div>
+  <div id="goalList"></div>
+</section>
+
+<section class="page" id="p-settings">
+  <div class="section-head" style="margin-top: 0;"><h2>ဆက်တင်</h2></div>
+
+  <div class="acc" data-acc="records">
+    <button class="acc-head" type="button" data-acc-toggle>
+      <span class="ico">📋</span>
+      <span class="lbl">မှတ်တမ်း</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <div class="view-tabs" id="accViewTabs">
+          <button class="on" data-acc-view="daily">နေ့စဉ်</button>
+          <button data-acc-view="monthly">လစဉ်</button>
+          <button data-acc-view="yearly">နှစ်စဉ်</button>
+        </div>
+        <div class="search-row">
+          <input id="accSearch" type="text" placeholder="မှတ်ချက် ရှာဖွေ...">
+          <select id="accFilter">
+            <option value="">အားလုံး</option>
+            <option value="in">စုငွေ</option>
+            <option value="out">ငွေထုတ်</option>
+          </select>
+        </div>
+        <div id="accRecordsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-acc="goals">
+    <button class="acc-head" type="button" data-acc-toggle>
+      <span class="ico">🎯</span>
+      <span class="lbl">ရည်မှန်းချက်</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <div id="accGoalList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-acc="backup">
+    <button class="acc-head" type="button" data-acc-toggle>
+      <span class="ico">💾</span>
+      <span class="lbl">Backup / Restore</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <p class="notice" style="margin-top: 0;">Data ကို ဒီဖုန်း browser storage ထဲမှာပဲ သိမ်းတယ်။ Backup ပုံမှန်လုပ်ပါ။</p>
+        <div class="form-actions" style="margin-top: 12px;">
+          <button class="primary" id="backupBtn" style="flex: 1;">ထုတ်မည်</button>
+          <button class="secondary" id="restoreBtn" style="flex: 1;">သွင်းမည်</button>
+          <button class="secondary" id="csvBtn" style="flex: 1;">CSV</button>
+        </div>
+        <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-acc="pin">
+    <button class="acc-head" type="button" data-acc-toggle>
+      <span class="ico">🔒</span>
+      <span class="lbl">PIN လုံခြုံရေး</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <label for="pinNew">PIN (၄-၈ လုံး)</label>
+        <input id="pinNew" type="password" inputmode="numeric" maxlength="8" placeholder="• • • •">
+        <div class="form-actions">
+          <button class="primary" id="pinSave">သိမ်း</button>
+          <button class="secondary" id="pinClear">ဖြုတ်</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" data-acc="data">
+    <button class="acc-head" type="button" data-acc-toggle>
+      <span class="ico">⚠️</span>
+      <span class="lbl" style="color: var(--red);">Data ဖျက်</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="acc-body">
+      <div class="acc-inner">
+        <p class="notice" style="margin-top: 0;">Data အားလုံးကို အပြီးဖျက်မယ်။ ပြန်ယူလို့ရမှာ မဟုတ်ပါ။</p>
+        <button class="primary danger" id="clearBtn" style="width: 100%; margin-top: 12px;">အားလုံးဖျက်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <p style="text-align:center; font-size: var(--fs-xs); color:var(--muted); padding: var(--sp-md) 0 4px; margin:0;">
+    ATH SAVING DEPOSIT · v6<br>
+    Developed by <b style="color:var(--blue-dark);">AUNG THU HTWE</b>
+  </p>
+</section>
+
+<nav class="nav">
+  <button class="on" data-tab="home"><em>🏠</em>ပင်မ</button>
+  <button data-tab="records"><em>📋</em>မှတ်တမ်း</button>
+  <button data-tab="goals"><em>🎯</em>ရည်မှန်း</button>
+  <button data-tab="settings"><em>⚙️</em>ဆက်တင်</button>
+</nav>
+
+<div class="fab-wrap">
+  <div class="fab-options" id="fabOptions">
+    <button class="fab-option deposit" id="depositChoice">＋ စုငွေထည့်ရန်</button>
+    <button class="fab-option withdraw" id="withdrawChoice">－ ငွေထုတ်ရန်</button>
+  </div>
+  <button class="fab" id="fab" aria-label="Add" aria-expanded="false">+</button>
+</div>
+
+<div class="overlay" id="entryOverlay">
+  <section class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <div class="modal-title" id="entryTitle">စုငွေထည့်ရန်</div>
+      <button class="close" id="closeEntry" aria-label="Close">×</button>
+    </div>
+    <form id="entryForm">
+      <label for="amount">ငွေပမာဏ (Ks)</label>
+      <input id="amount" type="number" min="1" step="1" inputmode="numeric" required>
+      <label for="note">မှတ်ချက်</label>
+      <textarea id="note" maxlength="150"></textarea>
+      <div class="form-actions">
+        <button type="button" class="secondary" id="cancelEntry">မလုပ်တော့ပါ</button>
+        <button type="submit" class="primary" id="saveEntry">သိမ်းမည်</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="install" id="installBar" hidden>
+  <img class="install-app-icon" src="icon-192.png" alt="ATH">
+  <div><b>App သွင်းမယ်</b><span>Home screen ပေါ် ထည့်ပြီး offline သုံးနိုင်</span></div>
+  <button id="btnInstall" type="button">သွင်း</button>
+  <button class="x" id="btnInstallX" type="button">မသွင်းဘူး</button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const KEY = "ath_savings_v6";
+  const ACC_KEY = "ath_accordion";
+  const DISMISS_KEY = "ath_install_dismissed";
+
+  const $ = id => document.getElementById(id);
+  const money = n => new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0));
+  const ks = n => money(n) + " Ks";
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => (crypto.randomUUID?.()) || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+
+  const todayISO = () => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  const dmy = iso => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleString("en-GB", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  };
+  const dmyShort = iso => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
+  };
+
+  let db = { records: [], goals: [], pin: null, hideBal: false, dismissedRecent: [] };
+  let entryType = "in";
+  let editingId = null;
+  let currentView = "daily";
+  let accView = "daily";
+
+  function updateGreeting() {
+    const h = new Date().getHours();
+    let msg;
+    if (h >= 5 && h < 12) msg = "မင်္ဂလာ မနက်ခင်းပါ";
+    else if (h >= 12 && h < 17) msg = "မင်္ဂလာ နေ့လည်ခင်းပါ";
+    else msg = "မင်္ဂလာ ညချမ်းပါ";
+    $("greeting").textContent = msg;
+  }
+  function scheduleGreeting() {
+    const now = new Date();
+    const next = new Date(now);
+    next.setHours(now.getHours() < 5 ? 5 : (now.getHours() < 12 ? 12 : (now.getHours() < 17 ? 17 : 24)), 0, 1, 0);
+    setTimeout(() => { updateGreeting(); scheduleGreeting(); }, next - now);
+  }
+
+  function load() {
+    try {
+      const x = JSON.parse(localStorage.getItem(KEY) || "{}");
+      db.records = Array.isArray(x.records) ? x.records.filter(r =>
+        r && typeof r.id === "string" && (r.type === "in" || r.type === "out")
+        && Number.isFinite(Number(r.amount)) && Number(r.amount) > 0
+        && typeof r.createdAt === "string"
+      ) : [];
+      db.goals = Array.isArray(x.goals) ? x.goals.filter(g =>
+        g && typeof g.id === "string" && Number(g.target) > 0
+      ) : [];
+      db.pin = typeof x.pin === "string" ? x.pin : null;
+      db.hideBal = !!x.hideBal;
+      db.dismissedRecent = Array.isArray(x.dismissedRecent) ? x.dismissedRecent.filter(id => typeof id === "string") : [];
+    } catch {}
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
+    catch { toast("ဒေတာသိမ်းမရပါ"); return false; }
+  }
+
+  function toast(msg) {
+    const el = $("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  const sumIn = () => db.records.filter(r => r.type === "in").reduce((s, r) => s + Number(r.amount), 0);
+  const sumOut = () => db.records.filter(r => r.type === "out").reduce((s, r) => s + Number(r.amount), 0);
+  const balance = () => sumIn() - sumOut();
+
+  function groupKey(dateStr, view) {
+    const iso = dateStr.slice(0, 10);
+    if (view === "daily") return iso;
+    if (view === "monthly") return iso.slice(0, 7);
+    return iso.slice(0, 4);
+  }
+  function groupLabel(key, view) {
+    if (view === "daily") return dmyShort(key);
+    if (view === "monthly") { const [y, m] = key.split("-"); return `${m}/${y}`; }
+    return key;
+  }
+
+  function render() {
+    renderHero();
+    renderRecent();
+    renderRecords();
+    renderGoals();
+    renderAccRecords();
+    renderAccGoals();
+  }
+
+  function renderHero() {
+    $("balance").textContent = db.hideBal ? "••••••" : money(balance());
+    $("balance").classList.toggle("hidden-val", db.hideBal);
+    $("toggleEye").textContent = db.hideBal ? "🙈" : "👁";
+    $("totalIn").textContent = db.hideBal ? "••••" : ks(sumIn());
+    $("totalOut").textContent = db.hideBal ? "••••" : ks(sumOut());
+    $("txCount").textContent = db.records.length + " ခု";
+  }
+
+  function entryRow(r, mode = "readonly") {
+    const isIn = r.type === "in";
+    const sign = isIn ? "+" : "−";
+    const label = isIn ? "စုငွေထည့်" : "ငွေထုတ်";
+    const note = r.note || (isIn ? "စုငွေထည့်သွင်းမှု" : "စုငွေထုတ်ယူမှု");
+    const actions = mode === "settings"
+      ? `<div class="tx-actions">
+          <button class="mini-btn" data-edit="${r.id}">ပြင်</button>
+          <button class="mini-btn danger" data-del="${r.id}">ဖျက်</button>
+        </div>`
+      : mode === "recent"
+        ? `<div class="tx-actions"><button class="recent-done" type="button" data-dismiss-recent="${r.id}" aria-label="ပင်မမှတ်တမ်းမှ ဖယ်ရှားရန်" title="ပြီးပြီ">✓</button></div>`
+        : "";
+    return `<article class="tx ${r.type}">
+      <div class="tx-mark ${r.type}">${sign}</div>
+      <div class="tx-info">
+        <div class="tx-title">${label}</div>
+        <div class="tx-note">${esc(note)}</div>
+        <div class="tx-date">${dmy(r.createdAt)}</div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount ${r.type}">${sign}${money(r.amount)}</div>
+        ${actions}
+      </div>
+    </article>`;
+  }
+
+  const sortedRecords = () => [...db.records].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+
+  function renderRecent() {
+    const dismissed = new Set(db.dismissedRecent || []);
+    const list = sortedRecords().filter(r => !dismissed.has(r.id)).slice(0, 5);
+    $("recentList").innerHTML = list.length
+      ? list.map(r => entryRow(r, "recent")).join("")
+      : '<div class="empty">ပြသရန် နောက်ဆုံးမှတ်တမ်း မရှိတော့ပါ။<br>မှတ်တမ်းအားလုံးကို ဆက်တင်ထဲမှာ ကြည့်နိုင်ပါတယ်။</div>';
+  }
+
+  function renderList(container, list, view, mode = "readonly") {
+    if (!list.length) {
+      container.innerHTML = '<div class="empty">ရှာဖွေတွေ့ရှိတာ မရှိပါ</div>';
+      return;
+    }
+    const groups = {};
+    for (const r of list) {
+      const k = groupKey(r.createdAt, view);
+      (groups[k] = groups[k] || []).push(r);
+    }
+    const keys = Object.keys(groups).sort().reverse();
+    const html = [];
+    for (const key of keys) {
+      const items = groups[key];
+      const net = items.reduce((s, r) => s + (r.type === "in" ? Number(r.amount) : -Number(r.amount)), 0);
+      const cls = net >= 0 ? "positive" : "negative";
+      const sign = net >= 0 ? "+" : "−";
+      html.push(`<div class="group-head"><span>${groupLabel(key, view)}</span><b class="${cls}">${sign}${ks(Math.abs(net))}</b></div>`);
+      html.push(items.map(r => entryRow(r, mode)).join(""));
+    }
+    container.innerHTML = html.join("");
+  }
+
+  function filterRecords(searchId, filterId) {
+    const q = ($(searchId)?.value || "").toLowerCase();
+    const f = $(filterId)?.value || "";
+    return sortedRecords().filter(r => {
+      if (f && r.type !== f) return false;
+      if (!q) return true;
+      return `${r.note || ""} ${r.createdAt}`.toLowerCase().includes(q);
+    });
+  }
+
+  function renderRecords() { renderList($("recordsList"), filterRecords("searchInput", "filterType"), currentView); }
+  function renderAccRecords() { renderList($("accRecordsList"), filterRecords("accSearch", "accFilter"), accView, "settings"); }
+
+  function goalHtml(g) {
+    const pct = Math.min(100, (g.saved / g.target) * 100);
+    return `<div class="goal-card" style="margin-bottom: 10px;">
+      <div class="goal-head">
+        <b>${esc(g.name)}</b>
+        <button class="mini-btn danger" data-del-goal="${g.id}">ဖျက်</button>
+      </div>
+      <div class="goal-meta">
+        <span class="saved">${ks(g.saved)}</span>
+        <span class="target">/ ${ks(g.target)}</span>
+        <span class="pct">${pct.toFixed(1)}%</span>
+      </div>
+      <div class="progress"><i style="width: ${pct}%"></i></div>
+    </div>`;
+  }
+  function renderGoals() {
+    $("goalList").innerHTML = db.goals.length ? db.goals.map(goalHtml).join("") : '<div class="empty">ရည်မှန်းချက် မရှိသေးပါ</div>';
+  }
+  function renderAccGoals() {
+    $("accGoalList").innerHTML = db.goals.length ? db.goals.map(goalHtml).join("") : '<div class="empty">ရည်မှန်းချက် မရှိသေးပါ</div>';
+  }
+
+  function closeFab() {
+    $("fabOptions").classList.remove("show");
+    $("fab").classList.remove("open");
+    $("fab").setAttribute("aria-expanded", "false");
+  }
+
+  function openEntry(type, record = null) {
+    entryType = type;
+    editingId = record ? record.id : null;
+    $("entryTitle").textContent = record ? "မှတ်တမ်းပြင်ဆင်ရန်" : (type === "in" ? "စုငွေထည့်ရန်" : "ငွေထုတ်ရန်");
+    $("saveEntry").textContent = record ? "ပြင်ဆင်သိမ်းမည်" : "သိမ်းမည်";
+    $("saveEntry").className = "primary" + (type === "out" ? " withdraw-btn" : "");
+    $("amount").value = record ? record.amount : "";
+    $("note").value = record ? (record.note || "") : "";
+    $("entryOverlay").classList.add("show");
+    closeFab();
+    setTimeout(() => $("amount").focus(), 150);
+  }
+
+  function closeEntry() {
+    $("entryOverlay").classList.remove("show");
+    $("entryForm").reset();
+    editingId = null;
+  }
+
+  function handleDelete(id) {
+    const r = db.records.find(x => x.id === id);
+    if (!r) return;
+    if (!confirm("ဒီမှတ်တမ်းကို ဖျက်မှာ သေချာပါသလား?")) return;
+    db.records = db.records.filter(x => x.id !== id);
+    if (save()) { render(); toast("မှတ်တမ်းဖျက်ပြီးပါပြီ။"); }
+  }
+  function handleEdit(id) {
+    const r = db.records.find(x => x.id === id);
+    if (r) openEntry(r.type, r);
+  }
+  function handleDeleteGoal(id) {
+    if (!confirm("ဒီရည်မှန်းချက်ကို ဖျက်မှာ သေချာပါသလား?")) return;
+    db.goals = db.goals.filter(g => g.id !== id);
+    if (save()) { render(); toast("ရည်မှန်းချက် ဖျက်ပြီး"); }
+  }
+
+  $("entryForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const amount = Math.floor(Number($("amount").value));
+    const note = $("note").value.trim();
+    if (!Number.isSafeInteger(amount) || amount <= 0) return toast("မှန်ကန်တဲ့ ငွေပမာဏ ထည့်ပါ");
+
+    if (editingId) {
+      const old = db.records.find(r => r.id === editingId);
+      if (!old) return;
+      const otherOut = db.records.filter(r => r.type === "out" && r.id !== editingId).reduce((s, r) => s + Number(r.amount), 0);
+      const otherIn = db.records.filter(r => r.type === "in" && r.id !== editingId).reduce((s, r) => s + Number(r.amount), 0);
+      if (entryType === "out" && amount > otherIn - otherOut) return toast("လက်ကျန်ထက် ပိုမထုတ်နိုင်ပါ");
+      old.type = entryType; old.amount = amount; old.note = note;
+      old.updatedAt = new Date().toISOString();
+    } else {
+      if (entryType === "out" && amount > balance()) return toast("လက်ကျန် မလုံလောက်ပါ");
+      db.records.push({ id: uid(), type: entryType, amount, note, createdAt: new Date().toISOString() });
+    }
+    if (save()) { render(); closeEntry(); toast(editingId ? "ပြင်ပြီး" : (entryType === "in" ? "စုငွေ သိမ်းပြီး" : "ငွေထုတ် သိမ်းပြီး")); }
+  });
+
+  $("accRecordsList").addEventListener("click", e => {
+    const edit = e.target.closest("[data-edit]");
+    const del = e.target.closest("[data-del]");
+    if (edit) handleEdit(edit.dataset.edit);
+    if (del) handleDelete(del.dataset.del);
+  });
+
+  $("recentList").addEventListener("click", e => {
+    const done = e.target.closest("[data-dismiss-recent]");
+    if (!done) return;
+    const id = done.dataset.dismissRecent;
+    db.dismissedRecent = [...new Set([...(db.dismissedRecent || []), id])];
+    if (save()) {
+      renderRecent();
+      toast("ပင်မမှတ်တမ်းမှ ဖယ်ရှားပြီးပါပြီ။ ဆက်တင်ထဲမှာ မှတ်တမ်းကျန်ရှိနေပါတယ်။");
+    }
+  });
+  ["goalList", "accGoalList"].forEach(id => {
+    $(id).addEventListener("click", e => {
+      const del = e.target.closest("[data-del-goal]");
+      if (del) handleDeleteGoal(del.dataset.delGoal);
+    });
+  });
+
+  $("goalForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("goalName").value.trim();
+    const target = Number($("goalTarget").value);
+    const saved = Number($("goalSaved").value) || 0;
+    if (!name) return toast("အမည် ထည့်ပါ");
+    if (!Number.isFinite(target) || target <= 0) return toast("ပမာဏ ထည့်ပါ");
+    db.goals.push({ id: uid(), name, target, saved });
+    if (save()) { e.target.reset(); render(); toast("သိမ်းပြီး"); }
+  });
+
+  $("fab").addEventListener("click", e => {
+    e.stopPropagation();
+    const options = $("fabOptions");
+    const opening = !options.classList.contains("show");
+    options.classList.toggle("show", opening);
+    $("fab").classList.toggle("open", opening);
+    $("fab").setAttribute("aria-expanded", String(opening));
+  });
+  $("depositChoice").addEventListener("click", () => openEntry("in"));
+  $("withdrawChoice").addEventListener("click", () => openEntry("out"));
+  $("closeEntry").addEventListener("click", closeEntry);
+  $("cancelEntry").addEventListener("click", closeEntry);
+  $("entryOverlay").addEventListener("click", e => { if (e.target === $("entryOverlay")) closeEntry(); });
+  document.addEventListener("click", e => { if (!e.target.closest(".fab-wrap")) closeFab(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { closeEntry(); closeFab(); } });
+
+  $("toggleEye").addEventListener("click", () => {
+    db.hideBal = !db.hideBal;
+    if (save()) renderHero();
+  });
+
+  function go(tab) {
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + tab));
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+    scrollTo(0, 0);
+    render();
+  }
+  document.querySelectorAll(".nav button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+
+  document.querySelectorAll("#mainViewTabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      currentView = b.dataset.view;
+      document.querySelectorAll("#mainViewTabs button").forEach(x => x.classList.toggle("on", x === b));
+      renderRecords();
+    });
+  });
+  document.querySelectorAll("#accViewTabs button").forEach(b => {
+    b.addEventListener("click", () => {
+      accView = b.dataset.accView;
+      document.querySelectorAll("#accViewTabs button").forEach(x => x.classList.toggle("on", x === b));
+      renderAccRecords();
+    });
+  });
+
+  $("searchInput").addEventListener("input", renderRecords);
+  $("filterType").addEventListener("change", renderRecords);
+  $("accSearch").addEventListener("input", renderAccRecords);
+  $("accFilter").addEventListener("change", renderAccRecords);
+
+  function initAccordions() {
+    let state = {};
+    try { state = JSON.parse(localStorage.getItem(ACC_KEY) || "{}"); } catch {}
+    document.querySelectorAll(".acc").forEach(acc => {
+      const id = acc.dataset.acc;
+      if (state[id]) acc.classList.add("on");
+      acc.querySelector("[data-acc-toggle]").addEventListener("click", () => {
+        const open = acc.classList.toggle("on");
+        let s = {};
+        try { s = JSON.parse(localStorage.getItem(ACC_KEY) || "{}"); } catch {}
+        s[id] = open;
+        try { localStorage.setItem(ACC_KEY, JSON.stringify(s)); } catch {}
+      });
+    });
+  }
+
+  function download(blob, name) {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  $("backupBtn").addEventListener("click", () => {
+    download(
+      new Blob([JSON.stringify({ app: "ATH SAVING DEPOSIT", version: 6, exportedAt: new Date().toISOString(), db }, null, 2)], { type: "application/json" }),
+      `ATH-SAVING-${todayISO()}.json`
+    );
+    toast("Backup ထုတ်ပြီး");
+  });
+  $("restoreBtn").addEventListener("click", () => $("restoreFile").click());
+  $("restoreFile").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      const incoming = data.db || data;
+      if (!Array.isArray(incoming.records) || !Array.isArray(incoming.goals)) throw 0;
+      if (!confirm("လက်ရှိ data ကို အစားထိုးမှာ သေချာပါသလား?")) return;
+      db.records = incoming.records.filter(r => r && (r.type === "in" || r.type === "out") && Number(r.amount) > 0 && typeof r.createdAt === "string");
+      db.goals = incoming.goals.filter(g => g && Number(g.target) > 0);
+      db.pin = typeof incoming.pin === "string" ? incoming.pin : null;
+      if (save()) { render(); toast("Restore ပြီး"); }
+    } catch { toast("ဖိုင် မမှန်ပါ"); }
+    finally { e.target.value = ""; }
+  });
+  $("csvBtn").addEventListener("click", () => {
+    const rows = [["Date", "Type", "Amount_Ks", "Note"]];
+    for (const r of db.records) rows.push([r.createdAt, r.type === "in" ? "စုငွေ" : "ငွေထုတ်", r.amount, r.note || ""]);
+    const body = "\ufeff" + rows.map(row => row.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    download(new Blob([body], { type: "text/csv;charset=utf-8" }), `ATH-${todayISO()}.csv`);
+    toast("CSV ထုတ်ပြီး");
+  });
+
+  let pinInput = "";
+  function drawDots() {
+    const len = Math.max(4, pinInput.length);
+    $("dots").innerHTML = Array.from({ length: len }, (_, i) => `<span class="${i < pinInput.length ? "f" : ""}"></span>`).join("");
+  }
+  function pinKey(k) {
+    if (k === "x") pinInput = pinInput.slice(0, -1);
+    else { if (pinInput.length >= 8) return; pinInput += k; }
+    drawDots();
+    $("lockErr").textContent = "";
+    if (pinInput.length === db.pin?.length) setTimeout(checkPin, 120);
+  }
+  function checkPin() {
+    if (pinInput === db.pin) {
+      $("lock").classList.remove("on");
+      document.body.classList.remove("lock");
+      pinInput = "";
+    } else {
+      $("lockErr").textContent = "မှားနေတယ်";
+      pinInput = "";
+      drawDots();
+      navigator.vibrate?.(80);
+    }
+  }
+  function startLock() {
+    if (!db.pin) return;
+    $("lock").classList.add("on");
+    document.body.classList.add("lock");
+    pinInput = "";
+    drawDots();
+  }
+  $("pad").addEventListener("click", e => { const k = e.target.closest("[data-k]"); if (k) pinKey(k.dataset.k); });
+  document.addEventListener("keydown", e => {
+    if (!$("lock").classList.contains("on")) return;
+    if (/^\d$/.test(e.key)) pinKey(e.key);
+    else if (e.key === "Backspace") pinKey("x");
+  });
+  $("pinSave").addEventListener("click", () => {
+    const p = $("pinNew").value;
+    if (!/^\d{4,8}$/.test(p)) return toast("PIN ၄-၈ လုံး ထည့်ပါ");
+    db.pin = p;
+    if (save()) { $("pinNew").value = ""; toast("PIN သတ်မှတ်ပြီး"); }
+  });
+  $("pinClear").addEventListener("click", () => {
+    if (!db.pin) return toast("PIN မရှိပါ");
+    if (!confirm("PIN ဖြုတ်မလား?")) return;
+    db.pin = null;
+    if (save()) toast("PIN ဖြုတ်ပြီး");
+  });
+
+  $("clearBtn").addEventListener("click", () => {
+    if (!confirm("Data အားလုံး ဖျက်မှာ သေချာပါသလား?")) return;
+    if (!confirm("သေချာပြီးလား?")) return;
+    localStorage.removeItem(KEY);
+    db = { records: [], goals: [], pin: null, hideBal: false, dismissedRecent: [] };
+    render();
+    toast("Data ဖျက်ပြီး");
+  });
+
+  function initPWA() {
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    const isStandalone =
+      matchMedia("(display-mode: standalone)").matches ||
+      matchMedia("(display-mode: minimal-ui)").matches ||
+      navigator.standalone === true;
+
+    if (isStandalone) {
+      $("installBar").hidden = true;
+      return;
+    }
+
+    let prompt = null;
+    let installHideTimer = null;
+
+    const closeInstall = () => {
+      clearTimeout(installHideTimer);
+      $("installBar").classList.remove("on");
+      setTimeout(() => { $("installBar").hidden = true; }, 350);
+    };
+
+    addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      prompt = e;
+      if (localStorage.getItem(DISMISS_KEY) === "1") return;
+      $("installBar").hidden = false;
+      requestAnimationFrame(() => $("installBar").classList.add("on"));
+      clearTimeout(installHideTimer);
+      installHideTimer = setTimeout(closeInstall, 10000);
+    });
+
+    const install = async () => {
+      if (!prompt) {
+        toast("ဒီ Browser မှာ Install ရွေးချယ်မှု မရသေးပါ။ Browser menu မှ Add to Home screen ကို ရွေးပါ။");
+        return;
+      }
+      const installPrompt = prompt;
+      prompt = null;
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice.outcome === "accepted") {
+        localStorage.setItem(DISMISS_KEY, "1");
+        closeInstall();
+        toast("App သွင်းပြီးပါပြီ။");
+      }
+    };
+
+    $("btnInstall").onclick = install;
+    $("btnInstallX").onclick = () => {
+      localStorage.setItem(DISMISS_KEY, "1");
+      closeInstall();
+      toast("Install မလုပ်ဘဲ ပိတ်ထားပါတယ်။");
+    };
+
+    addEventListener("appinstalled", () => {
+      localStorage.setItem(DISMISS_KEY, "1");
+      closeInstall();
+      toast("App သွင်းပြီး");
+    });
+  }
+
+  load();
+  updateGreeting();
+  scheduleGreeting();
+  render();
+  initAccordions();
+  initPWA();
+  startLock();
+})();
+</script>
+</body>
+</html>
